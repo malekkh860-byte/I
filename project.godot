@@ -691,7 +691,7 @@ debug_button={
 
 [locale]
 
-translations=PoolStringArray( "res://localization/loca.de.translation" )
+translations=PoolStringArray()
 locale_filter=[ 1, [ "de" ] ]
 
 [physics]
