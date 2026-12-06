@@ -39,16 +39,30 @@ jobs:
 
       - name: Import resources
         run: |
-          set -e
-          ls -la project.godot
-          ls -d .import 2>/dev/null || echo "no .import yet"
-          for i in 1 2 3; do
-            echo "== import pass $i =="
-            timeout 300 godot --path . --editor --quit --verbose 2>&1 | tail -n 20 || true
+          godot --path . --editor --no-window > /tmp/import.log 2>&1 &
+          PID=$!
+          PREV=-1
+          STABLE=0
+          COUNT=0
+          for i in $(seq 1 90); do
+            sleep 5
+            COUNT=$(find .import -type f 2>/dev/null | wc -l)
+            echo "t=$((i*5))s imported=$COUNT"
+            if [ "$COUNT" -eq "$PREV" ] && [ "$COUNT" -gt 10 ]; then
+              STABLE=$((STABLE+1))
+            else
+              STABLE=0
+            fi
+            PREV=$COUNT
+            if [ "$STABLE" -ge 4 ]; then
+              break
+            fi
           done
-          COUNT=$(find .import -type f 2>/dev/null | wc -l)
+          kill $PID 2>/dev/null || true
+          sleep 2
           echo "Imported files: $COUNT"
-          test "$COUNT" -gt 0
+          tail -n 30 /tmp/import.log
+          test "$COUNT" -gt 10
 
       - name: Configure release keystore
         env:
