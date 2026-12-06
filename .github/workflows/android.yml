@@ -40,8 +40,11 @@ jobs:
       - name: Import resources
         run: |
           set -e
+          ls -la project.godot
+          ls -d .import 2>/dev/null || echo "no .import yet"
           for i in 1 2 3; do
-            godot --no-window --path . -e --quit || true
+            echo "== import pass $i =="
+            timeout 300 godot --path . --editor --quit --verbose 2>&1 | tail -n 20 || true
           done
           COUNT=$(find .import -type f 2>/dev/null | wc -l)
           echo "Imported files: $COUNT"
