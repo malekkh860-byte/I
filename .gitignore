@@ -4,7 +4,6 @@
 
 # Godot generated files
 .import
-*.translation
 
 # Build artifacts
 builds
