@@ -1,0 +1,110 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 3.4.4
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Upload source
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-source
+          path: .
+          include-hidden-files: true
+          retention-days: 1
+
+  android:
+    needs: source
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:3.4.4
+
+    steps:
+      - name: Download source
+        uses: actions/download-artifact@v4
+        with:
+          name: project-source
+          path: .
+
+      - name: Import resources
+        run: |
+          godot --no-window -e --quit
+
+      - name: Configure release keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_USER: ${{ secrets.ANDROID_KEYSTORE_USER }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -e
+
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_USER"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > /tmp/release.keystore
+          test -s /tmp/release.keystore
+
+          awk '
+            /^keystore\/release=/ {
+              print "keystore/release=\"/tmp/release.keystore\""
+              next
+            }
+            /^keystore\/release_user=/ {
+              print "keystore/release_user=\"" ENVIRON["ANDROID_KEYSTORE_USER"] "\""
+              next
+            }
+            /^keystore\/release_password=/ {
+              print "keystore/release_password=\"" ENVIRON["ANDROID_KEYSTORE_PASSWORD"] "\""
+              next
+            }
+            { print }
+          ' export_presets.cfg > export_presets.cfg.tmp
+
+          mv export_presets.cfg.tmp export_presets.cfg
+
+      - name: Build release APK
+        run: |
+          set -e
+
+          mkdir -p build/android
+
+          godot --no-window --export-release \
+            "Android" \
+            "build/android/Mario the Syrian.apk"
+
+          test -s "build/android/Mario the Syrian.apk"
+
+      - name: Verify APK signature
+        run: |
+          set -e
+
+          APKSIGNER=$(find /usr/lib/android-sdk \
+            "${ANDROID_HOME:-/usr/lib/android-sdk}" \
+            -type f -name apksigner 2>/dev/null | head -n 1)
+
+          if [ -z "$APKSIGNER" ]; then
+            echo "ERROR: apksigner not found"
+            exit 1
+          fi
+
+          "$APKSIGNER" verify --verbose \
+            "build/android/Mario the Syrian.apk"
+
+          ls -lh "build/android/Mario the Syrian.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mario-the-Syrian-Release
+          path: "build/android/Mario the Syrian.apk"
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,142 @@
+[gd_scene load_steps=13 format=2]
+
+[ext_resource path="res://sprites/touch_input.png" type="Texture" id=1]
+[ext_resource path="res://sprites/touch_pause.png" type="Texture" id=2]
+[ext_resource path="res://scenes/ui/TouchInputs.gd" type="Script" id=3]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 1 )
+region = Rect2( 0, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 1 )
+region = Rect2( 48, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 1 )
+region = Rect2( 96, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 1 )
+region = Rect2( 144, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=5]
+atlas = ExtResource( 1 )
+region = Rect2( 192, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=6]
+atlas = ExtResource( 1 )
+region = Rect2( 240, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=7]
+atlas = ExtResource( 1 )
+region = Rect2( 0, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=8]
+atlas = ExtResource( 1 )
+region = Rect2( 48, 0, 48, 48 )
+
+[sub_resource type="AtlasTexture" id=9]
+atlas = ExtResource( 1 )
+region = Rect2( 96, 0, 48, 48 )
+
+[node name="TouchInputs" type="CanvasLayer"]
+layer = 10
+script = ExtResource( 3 )
+
+[node name="LeftButton" type="TouchScreenButton" parent="."]
+position = Vector2( 55, 485 )
+scale = Vector2( 2, 2 )
+normal = SubResource( 1 )
+passby_press = true
+action = "left"
+visibility_mode = 1
+
+[node name="RightButton" type="TouchScreenButton" parent="."]
+position = Vector2( 165, 485 )
+scale = Vector2( 2, 2 )
+normal = SubResource( 2 )
+passby_press = true
+action = "right"
+visibility_mode = 1
+
+[node name="JumpButton" type="TouchScreenButton" parent="."]
+position = Vector2( 630, 385 )
+scale = Vector2( 2, 2 )
+normal = SubResource( 3 )
+passby_press = true
+action = "jump"
+visibility_mode = 1
+
+[node name="SprintButton" type="TouchScreenButton" parent="."]
+position = Vector2( 730, 485 )
+scale = Vector2( 2, 2 )
+normal = SubResource( 4 )
+passby_press = true
+action = "sprint"
+visibility_mode = 1
+
+[node name="CrouchButton" type="TouchScreenButton" parent="."]
+position = Vector2( 830, 385 )
+scale = Vector2( 2, 2 )
+normal = SubResource( 5 )
+passby_press = true
+action = "down"
+visibility_mode = 1
+
+[node name="ShootButton" type="TouchScreenButton" parent="."]
+position = Vector2( 930, 485 )
+scale = Vector2( 2, 2 )
+normal = SubResource( 6 )
+passby_press = true
+action = "shoot"
+visibility_mode = 1
+
+[node name="PauseButton" type="TouchScreenButton" parent="."]
+position = Vector2( 970, 42 )
+scale = Vector2( 1.35, 1.35 )
+normal = ExtResource( 2 )
+action = "pause"
+visibility_mode = 1
+
+[node name="MenuUpButton" type="TouchScreenButton" parent="."]
+visible = false
+position = Vector2( 850, 425 )
+rotation = 1.5708
+scale = Vector2( 1.35, 1.35 )
+normal = SubResource( 7 )
+action = "ui_up"
+visibility_mode = 1
+
+[node name="MenuDownButton" type="TouchScreenButton" parent="."]
+visible = false
+position = Vector2( 850, 535 )
+rotation = 1.5708
+scale = Vector2( 1.35, 1.35 )
+normal = SubResource( 8 )
+action = "ui_down"
+visibility_mode = 1
+
+[node name="MenuLeftButton" type="TouchScreenButton" parent="."]
+visible = false
+position = Vector2( 795, 480 )
+scale = Vector2( 1.35, 1.35 )
+normal = SubResource( 7 )
+action = "ui_left"
+visibility_mode = 1
+
+[node name="MenuRightButton" type="TouchScreenButton" parent="."]
+visible = false
+position = Vector2( 905, 480 )
+scale = Vector2( 1.35, 1.35 )
+normal = SubResource( 8 )
+action = "ui_right"
+visibility_mode = 1
+
+[node name="MenuSelectButton" type="TouchScreenButton" parent="."]
+visible = false
+position = Vector2( 970, 480 )
+scale = Vector2( 1.35, 1.35 )
+normal = SubResource( 9 )
+action = "ui_accept"
+visibility_mode = 1
